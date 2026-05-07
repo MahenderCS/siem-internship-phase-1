@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="search">
+  <form method="get">
+    <input type="text" name="q" placeholder="Role / skills" value="{{ q }}" />
+    <input type="text" name="location" placeholder="Location" value="{{ location }}" />
+    <button type="submit">Search</button>
+  </form>
+</section>
+
+<section class="jobs">
+  {% for job in jobs %}
+  <article class="job-card">
+    <h2>{{ job.title }}</h2>
+    <p><strong>{{ job.company }}</strong> · {{ job.location }}</p>
+    <p>{{ job.salary_range }}</p>
+    <p>{{ job.description }}</p>
+    <a href="{{ url_for('job_detail', job_id=job.id) }}">View details</a>
+  </article>
+  {% else %}
+  <p>No jobs found.</p>
+  {% endfor %}
+</section>
+{% endblock %}
