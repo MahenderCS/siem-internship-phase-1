@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<article class="job-detail">
+  <h2>{{ job.title }}</h2>
+  <p><strong>{{ job.company }}</strong> · {{ job.location }}</p>
+  <p>{{ job.salary_range }}</p>
+  <p>{{ job.description }}</p>
+</article>
+
+<section class="apply-form">
+  <h3>Apply now</h3>
+  <form method="post" action="{{ url_for('apply', job_id=job.id) }}">
+    <input type="text" name="full_name" placeholder="Full name" required />
+    <input type="email" name="email" placeholder="Email" required />
+    <input type="text" name="phone" placeholder="Phone" required />
+    <input type="text" name="uan" placeholder="12-digit UAN" minlength="12" maxlength="12" required />
+    <button type="submit">Submit application</button>
+  </form>
+</section>
+{% endblock %}
